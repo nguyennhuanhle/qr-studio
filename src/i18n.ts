@@ -5,7 +5,7 @@ export const LANGS: readonly Lang[] = ['en', 'vi'];
 export const DEFAULT_LANG: Lang = 'en'; // UC-21
 
 const en = {
-  'app.title': 'QR Studio — QR codes for your links',
+  'app.title': 'QR Studio Pro: QR codes for your links · EdTech Corner',
   'brand.tagline': 'Make QR codes for links — custom patterns, colors, captions and frames',
   'privacy': 'Runs entirely in your browser — your link never leaves your device',
   'lang.aria': 'Interface language',
@@ -129,7 +129,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const vi: Record<Key, string> = {
-  'app.title': 'QR Studio — Tạo mã QR cho link',
+  'app.title': 'QR Studio Pro: tạo mã QR cho link · EdTech Corner',
   'brand.tagline': 'Tạo mã QR cho link — tuỳ biến hoạ tiết, màu, chữ và khung',
   'privacy': 'Chạy hoàn toàn trên trình duyệt — link của bạn không rời khỏi máy',
   'lang.aria': 'Ngôn ngữ giao diện',
