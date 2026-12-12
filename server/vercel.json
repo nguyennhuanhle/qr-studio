@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/go/:slug", "destination": "/api/go?slug=:slug" }
+  ],
+  "crons": [
+    { "path": "/api/cron/rescan", "schedule": "0 20 * * *" }
+  ],
+  "functions": {
+    "api/cron/rescan.ts": { "maxDuration": 60 }
+  }
+}

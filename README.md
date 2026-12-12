@@ -1,7 +1,10 @@
 # QR Studio
 
 Make QR codes for links and style them: pattern, colors, caption and frame. Export as PNG or SVG.
-Everything runs in your browser — no server, no tracking, and your link never leaves your device.
+The QR Studio tab runs entirely in your browser — no server, no tracking, and your link never leaves your device.
+
+A second tab, **Shorten URL**, makes short links like `edtechcorner.com/short/workshop-2026`. That tab, and only that tab,
+talks to a small server (see [server/README.md](server/README.md)), because a short link has to be stored somewhere to redirect.
 
 ![Sample QR codes made with QR Studio](docs/samples.png)
 
@@ -17,12 +20,27 @@ Everything runs in your browser — no server, no tracking, and your link never 
 - **Scannability warnings** for low contrast, inverted colors and very long links. Error correction is level Q (~25%), or H (~30%) with a logo; the quiet zone can't be removed and the logo never covers the corner squares.
 - **Interface in English (default) or Vietnamese**, remembered per browser.
 
+### Shorten URL tab
+
+- **Short links on edtechcorner.com**: `edtechcorner.com/short/<your-name>` or a random 7-character name. Names are checked as you type
+  (taken, reserved, not allowed) and taken names get suggestions. Accents and spaces are converted (`Hội thảo` → `hoi-thao`).
+- **One click to a QR code**: "Make a QR code for this link" opens the QR tab with the short link filled in; links too long for a QR
+  get a "Shorten this link" button the other way.
+- **Filters**: names that are offensive, illegal under Vietnamese law, political, or that pretend to be a bank or a government agency are
+  refused (the word list stays on the server). Destination links are checked against Google Safe Browsing, Cloudflare's family DNS filter,
+  gambling-site patterns, other link shorteners and private addresses.
+- **Abuse controls**: Cloudflare Turnstile, per-IP and daily limits, a report form, an admin page (`admin.html`) to take links or whole
+  domains down, and a daily re-check of every live link.
+- **No tracking**: redirects are a single 302; clicks are not counted and visitors are not logged. Links can't be edited or deleted
+  by their creator (there are no accounts).
+
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # static site in dist/ — deploy to any static host
+npm run dev        # http://localhost:5173  (Shorten URL tab: http://localhost:5173/#short)
+npm run dev:api    # local short-link API on http://localhost:8787 for the Shorten URL tab (in-memory, admin key: dev-admin)
+npm run build      # static site in dist/ (index.html + admin.html) — deploy to any static host
 ```
 
 ## Tests
@@ -32,6 +50,10 @@ The tests render real QR codes and decode them again, printing what was read so 
 ```bash
 npm run verify             # URL cases, 91 designs + 72 logo designs decoded with ZXing, logo/corner-square overlap check
 npm run verify -- --png    # also writes sample images to scripts/out/
+```
+
+```bash
+npm run verify:short       # short-link name filter on 237 sample names + every API endpoint called for real, results printed
 ```
 
 End-to-end in the browser: run `npm run dev` and open `/scripts/e2e.html` (add `?url=...` to try your own link). It exports PNGs through the app's own code path, embedded fonts included, and decodes each one with ZXing.
@@ -53,7 +75,9 @@ src/checks.ts   contrast / inversion / length warnings
 src/fonts.ts    caption fonts + font embedding on export
 src/export.ts   PNG/SVG download, clipboard copy
 src/i18n.ts     English / Vietnamese strings
-src/ui.ts       controls
+src/ui.ts       controls, tabs
+src/short/      Shorten URL tab, Turnstile loader, admin page
+server/         short-link API (Vercel) — see server/README.md
 ```
 
 ## Project docs (Vietnamese)

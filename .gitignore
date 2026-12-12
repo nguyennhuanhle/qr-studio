@@ -2,3 +2,4 @@ node_modules
 dist
 _deliverables/
 scripts/out/
+.vercel

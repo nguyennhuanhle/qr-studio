@@ -1,8 +1,8 @@
 {
   "name": "qr-studio",
   "private": true,
-  "version": "1.1.0",
-  "description": "Make styled QR codes for links — patterns, colors, captions and frames. Runs entirely in the browser.",
+  "version": "1.2.0",
+  "description": "Make styled QR codes for links — patterns, colors, captions and frames — and short links on edtechcorner.com/short.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -11,9 +11,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev:api": "tsx server/dev.ts",
+    "build": "tsc --noEmit && tsc -p server && vite build",
     "preview": "vite preview",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "verify:short": "tsx scripts/short-filter.ts --wrong && tsx scripts/short-api.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",

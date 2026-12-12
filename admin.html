@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' %VITE_SHORT_API_ORIGIN%; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Quản trị link rút gọn · EdTech Corner</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="admin">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19.5a4.5 4.5 0 0 1-3.2-7.7l2.5-2.5a1 1 0 1 1 1.4 1.4l-2.5 2.5a2.5 2.5 0 0 0 3.5 3.5l2.5-2.5a1 1 0 1 1 1.4 1.4l-2.5 2.5a4.5 4.5 0 0 1-3.1 1.4zm7.7-6.4a1 1 0 0 1-.7-1.7l2.5-2.5a2.5 2.5 0 0 0-3.5-3.5L12 7.9a1 1 0 0 1-1.4-1.4l2.5-2.5a4.5 4.5 0 0 1 6.4 6.4L17 12.9a1 1 0 0 1-.8.2z" /></svg>
+        <div>
+          <h1>Quản trị link rút gọn</h1>
+          <p>edtechcorner.com/short</p>
+        </div>
+      </div>
+      <button id="logout" class="btn btn-ghost" type="button" hidden>Khoá lại</button>
+    </header>
+
+    <main class="admin-main">
+      <section id="login" class="card admin-login">
+        <h2>Nhập khoá quản trị</h2>
+        <form id="login-form">
+          <input id="key" class="text-input" type="password" autocomplete="current-password" placeholder="Khoá quản trị" />
+          <button class="btn btn-primary" type="submit">Mở</button>
+        </form>
+        <p id="login-msg" class="field-msg" aria-live="polite"></p>
+        <p class="hint">Khoá chỉ được nhớ trong tab này (sessionStorage), đóng tab là phải nhập lại.</p>
+      </section>
+
+      <div id="panel" hidden>
+        <section class="card">
+          <div class="admin-row">
+            <form id="search-form" class="admin-inline">
+              <input id="q" class="text-input" type="text" placeholder="Tìm theo tên (hoi-thao-2026) hoặc tên miền đích (docs.google.com)" />
+              <button class="btn" type="submit">Tìm</button>
+              <button id="show-recent" class="btn btn-ghost" type="button">100 link mới nhất</button>
+            </form>
+          </div>
+          <p id="list-title" class="label"></p>
+          <div class="table-wrap"><table id="links" class="admin-table"></table></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Báo cáo</h2><label class="check"><input id="show-handled" type="checkbox" /> Hiện cả báo cáo đã xử lý</label></div>
+          <div class="table-wrap"><table id="reports" class="admin-table"></table></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Chặn cả tên miền</h2></div>
+          <p class="hint">Khoá mọi link đang trỏ tới tên miền này (kể cả tên miền con) và chặn link mới tới đó.</p>
+          <form id="host-form" class="admin-inline">
+            <input id="host" class="text-input" type="text" placeholder="vd. trang-lua-dao.com" />
+            <button class="btn" type="submit">Chặn tên miền</button>
+          </form>
+          <p id="host-msg" class="field-msg" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/short/admin.ts"></script>
+  </body>
+</html>

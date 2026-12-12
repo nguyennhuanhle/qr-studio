@@ -1,3 +1,45 @@
+# Gap Analysis — 2026-12-13 (v1.4: tab Shorten URL)
+
+Đối chiếu code với `use-cases.md` v1.4, phần mới UC-28→41, KT-15→25, LO-19→29. Phần v1.0→v1.3 bên dưới giữ nguyên:
+`npm run verify` chạy lại sau khi thêm tab vẫn ra đúng mốc cũ (ZXing 91/91 @640, 90/91 @260, logo 72/72), các file vẽ QR không bị sửa.
+**Chưa deploy**: mọi bằng chứng dưới đây là chạy local (API giả lập `npm run dev:api`, kho bộ nhớ, Turnstile khoá thử, Safe Browsing giả).
+
+**Bằng chứng đã chạy:**
+- `npx tsx scripts/short-filter.ts`: 113 tên bình thường phải qua + 124 tên xấu/kiểu lách phải bị chặn → **0 ca khác kỳ vọng**; 10.000 tên ngẫu nhiên, ~5 tên trúng bộ lọc (server tự sinh lại).
+- `npx tsx scripts/short-api.ts`: gọi thật mọi handler, in mã HTTP và nội dung cho từng UC/KT/LO.
+- Trình duyệt (khung trình duyệt của Claude desktop, `localhost:5173`): tạo link `Hội thảo 2026` → `hoi-thao-2026`, kiểm tên khi gõ, gợi ý tên trống, chặn `bit.ly`, chặn `javascript:`, nút "Tạo QR cho link này", nút "Rút gọn link này" từ LO-04, đổi EN/VI, trang quản trị (đăng nhập, danh sách).
+- `curl localhost:8787/short/hoi-thao-2026` → `302` tới link đích; tên không có → `404`.
+- `npm run build`: danh sách từ chặn **không** có trong `dist/assets/*.js`; CSP `connect-src` có đúng địa chỉ API.
+
+| Mục | Status | Ghi chú |
+|---|---|---|
+| UC-28 Chuyển tab, giữ nguyên thiết kế | DONE | Link 1.123 ký tự ở tab QR còn nguyên sau khi qua lại; `#short` mở thẳng tab |
+| UC-29 Tên ngẫu nhiên | DONE | 7 ký tự, bảng chữ không nguyên âm |
+| UC-30 Tên tự đặt, kiểm khi gõ | DONE | Định dạng kiểm ngay ở trình duyệt, còn trống/bị chặn/dành riêng hỏi server (chờ 350 ms) |
+| UC-31 Nút Sao chép | PARTIAL | Code có; **chưa bấm thử** vì sẽ ghi đè clipboard của anh |
+| UC-32 Tạo QR cho link này | DONE | |
+| UC-33 Báo cáo | PARTIAL | API DONE (script); form trên trang chưa gửi thử trong trình duyệt |
+| UC-34 Nút từ LO-04 | DONE | |
+| UC-35 Chuyển thẳng 302 | DONE (local) | Chưa kiểm qua proxy Netlify (chưa deploy) — xem `server/README.md` mục "Kiểm sau deploy" |
+| UC-36→40 Quản trị | DONE (API) | Script: đăng nhập, 100 link mới, tìm theo tên miền, khoá/mở, báo cáo, chặn tên miền. Trang: đã đăng nhập và xem danh sách; nút Khoá/Chặn tên miền (có hộp xác nhận) chưa bấm trong trình duyệt |
+| UC-41 Cron quét lại | DONE (giả lập) | Link bị gắn cờ sau khi tạo → tự khoá + có báo cáo "auto". Cron thật của Vercel chưa chạy |
+| KT-15 Quy tắc tên | ENFORCED | Trình duyệt + server |
+| KT-16 Bộ lọc từ | ENFORCED | **Danh sách chờ anh duyệt** (`server/lib/wordlists.ts`) |
+| KT-17 Tên dành riêng | ENFORCED | |
+| KT-18 Không chiếm lại tên (kể cả đã khoá) | ENFORCED | |
+| KT-19 Link đích | ENFORCED | 13 ca trong script. DNS lọc Cloudflare và Safe Browsing thật chưa gọi (giả lập) |
+| KT-20 Giới hạn | ENFORCED | Lần 11 trong giờ → 429; một giờ sau tạo lại được. Trần toàn hệ thống đặt bằng biến `DAILY_GLOBAL_LIMIT` |
+| KT-21 Turnstile | ENFORCED (giả lập) | Server từ chối khi thiếu/sai mã; thiếu `TURNSTILE_SECRET` thì luôn từ chối. Khoá thật chưa có |
+| KT-22 Không sửa/xoá | ENFORCED | Không có endpoint nào cho việc này |
+| KT-23 Tab QR không gọi mạng | ENFORCED | Mở trang ở tab QR và gõ link: chỉ có tài nguyên từ chính trang, không tải Turnstile, không gọi API |
+| KT-24 Không ghi người mở | ENFORCED | `go` không ghi log, không đếm |
+| KT-25 Khoá quản trị | ENFORCED | Sai 5 lần → 429 dù lần 6 đúng khoá |
+| LO-19→29 | DONE | Tất cả có trong script; LO-24 (Turnstile không tải được) và LO-27 (sao chép bị chặn) chỉ đọc code, chưa tái hiện |
+
+**Ghost**: không có. **Lệch so với đề xuất 12-12** (đã ghi vào use case): API gọi thẳng Vercel thay vì qua proxy Netlify (để thấy đúng IP người dùng); kiểm tên bị chặn do server làm (không gửi danh sách từ xuống trình duyệt); thêm lớp DNS lọc gia đình của Cloudflare cho link đích.
+
+---
+
 # Gap Analysis — 2026-10-02 (v1.3: giao diện tiếng Anh, footer tác giả, logo giữa QR)
 
 Đối chiếu code hiện tại với `use-cases.md` v1.3.

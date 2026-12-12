@@ -1,12 +1,16 @@
-# Use Cases — QR Studio (tạo QR cho URL)
+# Use Cases — QR Studio Pro (tạo QR cho URL + rút gọn link)
 
 > Source of truth. Mọi code phải khớp file này. Cập nhật file này TRƯỚC khi thêm feature mới.
-> Trạng thái: **v1.3 — đã duyệt 2026-10-02** (v1.1: giao diện tiếng Anh, UC-20→22; v1.2: footer tác giả, UC-23; v1.3: logo giữa QR, UC-24→27).
+> Trạng thái: **v1.4 — đã duyệt 2026-12-12** (v1.1: giao diện tiếng Anh, UC-20→22; v1.2: footer tác giả, UC-23; v1.3: logo giữa QR, UC-24→27; v1.4: tab Shorten URL, UC-28→41, KT-15→25, LO-19→29, sửa KT-06/KT-07).
 
 ## Roles
 
-- **Người tạo** — người mở app, nhập URL, tuỳ biến giao diện QR rồi tải về. Không cần đăng nhập.
+- **Người tạo** — người mở tab QR Studio, nhập URL, tuỳ biến giao diện QR rồi tải về. Không cần đăng nhập.
 - **Người quét** — người cầm điện thoại quét QR đã in/đăng. Không dùng app, nhưng là người quyết định QR "đạt" hay không.
+- **Người rút gọn** *(v1.4)* — bất kỳ ai mở tab Shorten URL. Không đăng nhập.
+- **Người mở link** *(v1.4)* — người bấm hoặc quét `edtechcorner.com/short/<tên>`.
+- **Quản trị** *(v1.4)* — chủ app. Dùng khoá quản trị để khoá link và xem báo cáo.
+- **Hệ thống (cron)** *(v1.4)* — mỗi ngày quét lại các link đang hoạt động.
 
 ---
 
@@ -63,7 +67,7 @@
 - KT-03. Là người tạo, tôi KHÔNG THỂ bỏ hoàn toàn vùng trống quanh QR (quiet zone luôn ≥ 2 ô) — máy quét cần vùng này để nhận diện.
 - KT-04. Là người tạo, tôi KHÔNG THỂ nhập caption dài quá 60 ký tự hoặc nhiều dòng — dài hơn sẽ tràn khung và nhỏ chữ đến mức không đọc được.
 - KT-05. Là người tạo, tôi KHÔNG THỂ chọn kích thước PNG ngoài 4 mức có sẵn — dưới 512 thì mờ khi in, trên 4096 dễ làm treo trình duyệt.
-- KT-06. Là người tạo, tôi KHÔNG THỂ khiến URL của mình bị gửi lên server — mọi thứ chạy trong trình duyệt.
+- KT-06. Là người tạo, tôi KHÔNG THỂ khiến URL của mình bị gửi lên server khi dùng tab QR Studio — mọi thứ chạy trong trình duyệt. Chỉ tab Shorten URL gửi link, và chỉ khi tôi bấm Rút gọn (KT-23). *(sửa ở v1.4)*
 - KT-09. Là người tạo, tôi KHÔNG THỂ làm mất link, thiết kế hay caption khi đổi ngôn ngữ — caption là nội dung của tôi, không bị dịch.
 - KT-10. Là người tạo, tôi KHÔNG THỂ làm ảnh xuất ra thay đổi chỉ vì đổi ngôn ngữ giao diện — nhãn mặc định "SCAN ME" giữ nguyên ở cả hai ngôn ngữ.
 - KT-11. Là người tạo, tôi KHÔNG THỂ khiến ảnh logo bị tải lên server — ảnh chỉ được đọc trong trình duyệt (cùng tinh thần KT-06).
@@ -75,7 +79,7 @@
 - LO-01. Là người tạo, khi ô URL trống, thì hệ thống hiển thị khung xem trước rỗng với gợi ý "Dán link vào để bắt đầu", nút tải bị vô hiệu.
 - LO-02. Là người tạo, khi tôi nhập chuỗi không phải URL (có khoảng trắng, không có tên miền như `abc`, `http://`), thì hệ thống báo lỗi ngay dưới ô nhập "Đây chưa phải link hợp lệ" và giữ nguyên QR trống (không hiện QR cũ).
 - LO-03. Là người tạo, khi tôi nhập URL có scheme bị chặn (KT-01), thì hệ thống báo "Chỉ hỗ trợ link http/https".
-- LO-04. Là người tạo, khi URL dài hơn 1.000 ký tự, thì hệ thống từ chối và báo "Link quá dài, QR sẽ quá dày để quét — hãy rút gọn link trước"; từ 300–1.000 ký tự thì vẫn tạo nhưng cảnh báo vàng "QR dày, nên in ≥ 4 cm".
+- LO-04. Là người tạo, khi URL dài hơn 1.000 ký tự, thì hệ thống từ chối và báo "Link quá dài, QR sẽ quá dày để quét — hãy rút gọn link trước" kèm nút sang tab Shorten URL (UC-34); từ 300–1.000 ký tự thì vẫn tạo nhưng cảnh báo vàng "QR dày, nên in ≥ 4 cm".
 - LO-05. Là người tạo, khi tôi chọn màu hoạ tiết và màu nền có độ tương phản thấp (tỉ lệ < 4:1, tính cả gradient và màu mắt), thì hệ thống hiện cảnh báo "Màu quá giống nhau, có thể không quét được" — vẫn cho tải nhưng cảnh báo hiện rõ.
 - LO-06. Là người tạo, khi hoạ tiết sáng hơn nền (QR đảo màu), thì hệ thống cảnh báo "Nhiều máy quét không đọc được QR đảo màu".
 - LO-07. Là người tạo, khi tôi chọn nền trong suốt, thì xem trước hiện nền caro và có ghi chú "Nhớ đặt QR lên nền tương phản với màu hoạ tiết".
@@ -98,7 +102,7 @@
 - UC-19. Là người quét, tôi có thể đọc caption để biết trước QR dẫn tới đâu.
 
 ### Không thể
-- KT-07. Là người quét, tôi KHÔNG THỂ bị dẫn qua link trung gian (rút gọn, tracking) — QR mã hoá trực tiếp URL gốc, mở ra đúng như người tạo nhập.
+- KT-07. Là người quét, tôi KHÔNG THỂ bị dẫn qua link trung gian do app tự chèn — QR mã hoá đúng link người tạo nhập. Người tạo được tự dán link rút gọn vào nếu muốn; link rút gọn của app chuyển thẳng một bước, không tracking (UC-35, KT-24). *(sửa ở v1.4)*
 - KT-08. Là người quét, tôi KHÔNG THỂ gặp QR bị khung/caption che mất phần mã — khung và caption luôn nằm ngoài vùng QR + quiet zone.
 
 ### Khi lỗi
@@ -107,14 +111,77 @@
 
 ---
 
+## Người rút gọn *(v1.4)*
+
+### Có thể
+- UC-28. Là người rút gọn, tôi có thể chuyển giữa tab QR Studio và tab Shorten URL ở đầu trang (địa chỉ `#short` mở thẳng tab rút gọn). Link, thiết kế và caption đang làm ở tab QR không mất khi chuyển qua lại.
+- UC-29. Là người rút gọn, tôi có thể dán link đích, để trống tên và bấm Rút gọn để nhận `edtechcorner.com/short/<7 ký tự ngẫu nhiên>`.
+- UC-30. Là người rút gọn, tôi có thể tự đặt tên (vd `hoi-thao-2026`) và thấy ngay khi đang gõ là tên đó dùng được, sai quy tắc, bị chặn hay đã có người dùng.
+- UC-31. Là người rút gọn, tôi có thể sao chép link rút gọn bằng một nút.
+- UC-32. Là người rút gọn, tôi có thể bấm "Tạo QR cho link này" để sang tab QR Studio với link rút gọn đã điền sẵn.
+- UC-33. Là người rút gọn, tôi có thể báo cáo một link `edtechcorner.com/short/…` vi phạm, kèm lý do (lừa đảo, cờ bạc, đồi truỵ, chính trị, khác) và mô tả ngắn.
+- UC-34. Là người tạo QR, khi link dài quá 1.000 ký tự (LO-04), tôi thấy nút "Rút gọn link này" dẫn sang tab Shorten URL với link đã điền sẵn.
+
+### Không thể
+- KT-15. Là người rút gọn, tôi KHÔNG THỂ dùng tên ngoài quy tắc: 4–40 ký tự, chỉ `a-z 0-9 -`, không bắt đầu/kết thúc bằng `-`, không có `--`. Chữ hoa tự đổi thành thường, có dấu tự bỏ dấu, dấu cách thành `-` (`Hội thảo` → `hoi-thao`) — để đọc qua điện thoại không nhầm, và tên ngắn không bị chiếm hết.
+- KT-16. Là người rút gọn, tôi KHÔNG THỂ dùng tên chứa từ tục tĩu, nội dung vi phạm pháp luật Việt Nam, cụm từ chính trị nhạy cảm, hoặc giả danh ngân hàng, ví điện tử, cơ quan nhà nước — tên nằm trên tên miền edtechcorner.com, chủ app chịu trách nhiệm. Danh sách từ chỉ nằm trên server, không gửi xuống trình duyệt.
+- KT-17. Là người rút gọn, tôi KHÔNG THỂ dùng tên dành riêng của hệ thống và của edtechcorner (`admin`, `api`, `login`, `report`, `apps`, tên các app edtechcorner…) — để không bị giả làm trang chính thức.
+- KT-18. Là người rút gọn, tôi KHÔNG THỂ ghi đè hay chiếm lại một tên đã có, kể cả tên đã bị khoá — QR đã in với tên đó không được đổi sang trỏ chỗ khác.
+- KT-19. Là người rút gọn, tôi KHÔNG THỂ rút gọn link đích: không phải `http`/`https`; dài quá 2.000 ký tự; có user/mật khẩu trong link; trỏ vào địa chỉ IP, `localhost` hay mạng nội bộ; trỏ về chính `edtechcorner.com/short` hay sang dịch vụ rút gọn khác; bị Google Safe Browsing gắn cờ; bị bộ lọc DNS gia đình của Cloudflare chặn (đồi truỵ, mã độc); có tên miền chứa từ khoá cờ bạc/đồi truỵ hoặc nằm trong danh sách tên miền bị chặn.
+- KT-20. Là người rút gọn, tôi KHÔNG THỂ tạo quá 10 link mỗi giờ và 30 link mỗi ngày từ một địa chỉ IP; toàn hệ thống dừng nhận link mới khi đạt 1.000 link/ngày.
+- KT-21. Là người rút gọn, tôi KHÔNG THỂ tạo link hay gửi báo cáo mà không qua Cloudflare Turnstile — server tự kiểm tra lại mã, không tin trình duyệt.
+- KT-22. Là người rút gọn, tôi KHÔNG THỂ sửa đích hay xoá link sau khi tạo — không có tài khoản để biết ai là chủ link.
+- KT-23. Là người tạo, tôi KHÔNG THỂ khiến tab QR Studio gửi bất kỳ dữ liệu nào lên server, kể cả sau khi đã dùng tab Shorten URL; script Turnstile chỉ được tải khi mở tab Shorten URL.
+
+### Khi lỗi
+- LO-19. Là người rút gọn, khi tên đã có người dùng, thì hệ thống báo "Tên này đã được dùng" và gợi ý 2–3 tên gần giống còn trống.
+- LO-20. Là người rút gọn, khi tên sai quy tắc (KT-15) hoặc trùng tên dành riêng (KT-17), thì hệ thống báo ngay dưới ô khi đang gõ và khoá nút Rút gọn.
+- LO-21. Là người rút gọn, khi tên bị bộ lọc chặn (KT-16), thì hệ thống chỉ báo chung "Tên này không dùng được, hãy chọn tên khác" — không nói trúng từ nào.
+- LO-22. Là người rút gọn, khi link đích bị chặn (KT-19), thì hệ thống báo lý do theo nhóm (không an toàn, dịch vụ rút gọn khác, địa chỉ nội bộ…), không nêu tên danh sách hay từ khoá.
+- LO-23. Là người rút gọn, khi vượt giới hạn (KT-20), thì hệ thống báo "Bạn tạo nhiều link quá, thử lại sau <n> phút"; khi toàn hệ thống đã đầy: "Dịch vụ tạm dừng nhận link mới, thử lại ngày mai".
+- LO-24. Là người rút gọn, khi Turnstile không qua hoặc chưa tải được (chặn quảng cáo, mạng chậm), thì hệ thống báo và khoá nút Rút gọn, không gửi yêu cầu lên server.
+- LO-25. Là người rút gọn, khi mất mạng, server lỗi, hoặc Safe Browsing không trả lời, thì hệ thống báo lỗi và không tạo link — không tạo link khi chưa kiểm xong đích.
+- LO-26. Là người rút gọn, khi hai người cùng đặt một tên đúng một lúc, thì người ghi trước được tên, người sau nhận LO-19 — không có chuyện một tên trỏ hai nơi.
+- LO-27. Là người rút gọn, khi trình duyệt không cho sao chép, thì hệ thống bôi đen sẵn link và báo "Hãy sao chép tay".
+
+---
+
+## Người mở link *(v1.4)*
+
+- UC-35. Là người mở link, tôi được chuyển thẳng tới đích một bước (302), không qua trang chờ hay quảng cáo.
+- KT-24. Là người mở link, tôi KHÔNG THỂ bị ghi lại IP, thiết bị hay số lượt mở — dịch vụ chỉ tra tên rồi chuyển hướng.
+- LO-28. Là người mở link, khi tên không tồn tại, thì tôi thấy trang 404 đơn giản mang tên edtechcorner, có link về trang chủ.
+- LO-29. Là người mở link, khi link đã bị khoá, thì tôi thấy trang 410 "Link này đã bị gỡ do vi phạm điều khoản", không hiện link đích.
+
+---
+
+## Quản trị *(v1.4)*
+
+- UC-36. Là quản trị, tôi có thể nhập khoá quản trị để vào trang quản trị (`admin.html`, không có link dẫn tới).
+- UC-37. Là quản trị, tôi có thể tìm link theo tên hoặc theo tên miền đích, và xem 100 link mới nhất kèm đích, ngày tạo, trạng thái.
+- UC-38. Là quản trị, tôi có thể khoá hoặc mở lại một link; khoá có tác dụng trong tối đa 5 phút (bộ nhớ đệm).
+- UC-39. Là quản trị, tôi có thể xem danh sách báo cáo chưa xử lý và đánh dấu đã xử lý.
+- UC-40. Là quản trị, tôi có thể khoá mọi link trỏ tới một tên miền bằng một thao tác, và chặn tên miền đó cho link mới.
+- KT-25. KHÔNG AI không có khoá quản trị gọi được API quản trị; sai khoá 5 lần trong 10 phút thì khoá IP đó 10 phút.
+
+## Hệ thống (cron) *(v1.4)*
+
+- UC-41. Mỗi ngày hệ thống hỏi lại Safe Browsing cho các link đang hoạt động; link bị gắn cờ thì tự khoá và ghi vào danh sách báo cáo để quản trị xem.
+
+---
+
 ## Hệ thống KHÔNG làm
 
 - Không kéo/thả hay đặt logo lệch tâm, không cắt/chỉnh sửa ảnh logo trong app.
-- Không có QR động, thống kê lượt quét, rút gọn link — cần server, trái KT-06/KT-07.
+- Không có QR động, không thống kê lượt quét hay lượt mở link rút gọn, không ghi IP/thiết bị của người mở link.
 - Không có tài khoản, lưu lịch sử, thư viện thiết kế đã lưu.
 - Không hỗ trợ loại nội dung khác URL (WiFi, vCard, văn bản, email, SMS…).
 - Không tạo QR hàng loạt từ danh sách/Excel.
 - Không xuất PDF / JPG / file in ấn có bleed — chỉ PNG và SVG.
 - Không có bộ mẫu thiết kế (template) dựng sẵn ngoài cấu hình mặc định.
 - Không có ngôn ngữ giao diện nào ngoài English và Tiếng Việt; không tự đoán ngôn ngữ theo trình duyệt (mặc định luôn là English).
-- Không có backend — app tĩnh, chạy hoàn toàn trong trình duyệt.
+- Tab QR Studio không có backend, chạy hoàn toàn trong trình duyệt. Backend chỉ phục vụ tab Shorten URL.
+- Không có tài khoản cho người rút gọn; không sửa đích, không xoá link sau khi tạo.
+- Không có link hết hạn, hẹn giờ, đặt mật khẩu; không có trang chờ hay quảng cáo trước khi chuyển hướng.
+- Không có tên miền rút gọn nào khác ngoài `edtechcorner.com/short/`.
+- Không rút gọn hàng loạt, không có API công khai cho bên ngoài gọi.

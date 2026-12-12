@@ -11,6 +11,7 @@ import { readLogoFile } from './logo';
 import { renderSvg } from './render';
 import { dotsPath, eyeInnerPath, eyeOuterPath } from './shapes';
 import { validateUrl, type UrlResult } from './url';
+import * as short from './short/ui';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -78,10 +79,21 @@ function renderUrlMessage(u: UrlResult) {
       msg.textContent = t(u.status === 'invalid' ? 'url.invalid' : 'url.scheme');
       msg.classList.add('is-error');
       break;
-    case 'too-long':
+    case 'too-long': {
       msg.textContent = t('url.tooLong', { n: u.length });
       msg.classList.add('is-error');
+      // UC-34: nút sang tab Shorten URL, link đã điền sẵn
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'link-btn inline';
+      b.textContent = t('url.shortenThis');
+      b.addEventListener('click', () => {
+        short.prefill($<HTMLInputElement>('url').value.trim());
+        showTab('short');
+      });
+      msg.append(' ', b);
       break;
+    }
     case 'ok':
       msg.textContent = u.autoPrefixed ? t('url.prefixed') : '';
       msg.classList.toggle('is-note', u.autoPrefixed);
@@ -285,7 +297,8 @@ export function initUi() {
   // UC-20: đổi ngôn ngữ chỉ dịch lại giao diện, không đụng state thiết kế (KT-09).
   segmented($('lang'), LANGS.map((l) => ({ value: l, label: () => l.toUpperCase() })), getLang, (v) => {
     setLang(v);
-    applyStatic();
+    refreshStatic();
+    short.render();
   });
 
   const dots: DotStyle[] = ['square', 'dots', 'rounded', 'connected', 'classy', 'diamond', 'vlines', 'hlines'];
@@ -410,9 +423,55 @@ export function initUi() {
   });
 
   $('year').textContent = String(new Date().getFullYear()); // UC-23: năm tự cập nhật
-  applyStatic();
+  short.initShortTab({ toast, openQr });
+  initTabs();
+  refreshStatic();
   void document.fonts.ready.then(schedule);
   update();
+}
+
+// ---------- tab QR Studio | Shorten URL (UC-28) ----------
+type Tab = 'qr' | 'short';
+let tab: Tab = 'qr';
+
+function refreshStatic() {
+  applyStatic(document, tab === 'short' ? 'short.title' : 'app.title');
+}
+
+function showTab(next: Tab, updateHash = true) {
+  tab = next;
+  const isShort = next === 'short';
+  $('view-qr').hidden = isShort; // chỉ ẩn, không xoá: link, thiết kế, caption còn nguyên (UC-28)
+  $('view-short').hidden = !isShort;
+  $('tab-qr').setAttribute('aria-selected', String(!isShort));
+  $('tab-short').setAttribute('aria-selected', String(isShort));
+  document.body.classList.toggle('on-short', isShort);
+  if (updateHash) history.replaceState(null, '', isShort ? '#short' : location.pathname + location.search);
+  refreshStatic();
+  if (isShort) short.onShow();
+}
+
+/** UC-32: điền link rút gọn vào tab QR rồi chuyển sang. */
+function openQr(url: string) {
+  const input = $<HTMLInputElement>('url');
+  input.value = url;
+  input.dispatchEvent(new Event('input'));
+  showTab('qr');
+  window.scrollTo(0, 0); // xem trước QR nằm ở đầu trang trên điện thoại
+}
+
+function initTabs() {
+  $('tab-qr').addEventListener('click', () => showTab('qr'));
+  $('tab-short').addEventListener('click', () => showTab('short'));
+  // Phím mũi tên chuyển tab (mẫu tablist chuẩn)
+  $('tab-qr').parentElement!.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const next: Tab = tab === 'qr' ? 'short' : 'qr';
+    showTab(next);
+    $(next === 'qr' ? 'tab-qr' : 'tab-short').focus();
+  });
+  window.addEventListener('hashchange', () => showTab(location.hash === '#short' ? 'short' : 'qr', false));
+  showTab(location.hash === '#short' ? 'short' : 'qr', false);
 }
 
 let busy = false;
