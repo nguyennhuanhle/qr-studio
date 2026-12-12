@@ -46,3 +46,10 @@ export const pageGone = () =>
     { title: 'This link has been removed', body: 'It was taken down for breaking the terms of use.' },
     { title: 'Link này đã bị gỡ', body: 'Link đã bị gỡ do vi phạm điều khoản sử dụng.' },
   );
+
+export const pageError = () =>
+  page(
+    503,
+    { title: 'Short links are temporarily unavailable', body: 'Please try this link again in a few minutes.' },
+    { title: 'Link rút gọn tạm thời không mở được', body: 'Vui lòng mở lại link này sau vài phút.' },
+  );

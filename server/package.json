@@ -3,5 +3,10 @@
   "private": true,
   "description": "Short links for edtechcorner.com/short/<name> — API for the Shorten URL tab of QR Studio Pro",
   "type": "module",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3"
+  }
 }

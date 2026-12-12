@@ -4,7 +4,7 @@ import { DEFAULT_LIMITS, makeHandlers, type Deps } from './handlers.js';
 import { familyDnsVerdict, safeBrowsingLookup, verifyTurnstile } from './remote.js';
 import { UpstashStore } from './store.js';
 
-const env = (name: string, fallback = '') => process.env[name]?.trim() || fallback;
+const env = (name: string, fallback = ''): string => process.env[name]?.trim() || fallback;
 const num = (name: string, fallback: number) => {
   const n = Number(env(name));
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
