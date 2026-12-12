@@ -43,8 +43,14 @@ export const pageNotFound = () =>
 export const pageGone = () =>
   page(
     410,
-    { title: 'This link has been removed', body: 'It was taken down for breaking the terms of use.' },
-    { title: 'Link này đã bị gỡ', body: 'Link đã bị gỡ do vi phạm điều khoản sử dụng.' },
+    {
+      title: 'This link has been removed',
+      body: 'It was taken down for breaking the <a href="https://edtechcorner.com/specialtools/qrstudiopro/terms.html#en">terms of use</a> or for being flagged as unsafe. Think it’s a mistake? Write to <a href="mailto:anhlnn@hcmue.edu.vn">anhlnn@hcmue.edu.vn</a>.',
+    },
+    {
+      title: 'Link này đã bị gỡ',
+      body: 'Link đã bị gỡ do vi phạm <a href="https://edtechcorner.com/specialtools/qrstudiopro/terms.html#vi">điều khoản sử dụng</a> hoặc bị đánh giá là không an toàn. Nếu cho rằng có nhầm lẫn, hãy viết cho <a href="mailto:anhlnn@hcmue.edu.vn">anhlnn@hcmue.edu.vn</a>.',
+    },
   );
 
 export const pageError = () =>

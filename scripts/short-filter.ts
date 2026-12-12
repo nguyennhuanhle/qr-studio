@@ -23,6 +23,17 @@ const SHOULD_PASS = [
   'form-khao-sat', 'phieu-dang-ky', 'thoi-khoa-bieu', 'lich-thi-hk2', 'nop-bai', 'slide-bai-giang', 'video-bai-1',
   'hoi-cho-sach', 'chuyen-de-1', 'ngay-hoi-viec-lam', 'tuyen-sinh-2026', 'hoc-bong', 'ky-yeu-k45', 'vietcall-2026',
   'Hội thảo 2026', 'Đăng ký', 'Bài Tập Lớn',
+  // gần giống tên được bảo vệ nhưng là từ thường
+  'loi-nhuan-hang-nam', 'loinhuanhangnam', 'khong-mai', 'khongmai-di', 'mo-chi-tiet', 'nhuan-hong', 'minh-tuan', 'tue-minh',
+  'hoa-mai', 'hong-hoa', 'anh-nhu', 'nhuan-but', 'ho-minh-tuan', 'thong-minh', 'kho-chi-tiet',
+  // trước 13-12 bị chặn nhầm; cụm tuyên truyền hợp pháp; từ gần giống từ mới thêm
+  'tao-nhac-ai', 'nhac-ai-cho-be', 'chong-phat-xit', 'edit-box', 'edit-me', 'fire-retardant', 'trai-bao-ton', 'phong-chong-ma-tuy',
+  'phong-chong-ma-tuy-hoc-duong', 'noi-khong-voi-ma-tuy', 'tac-hai-cua-ma-tuy', 'phong-chong-mai-dam', 'phong-chong-lua-dao-online',
+  'canh-bao-lua-dao', 'phong-chong-co-bac', 'german-club', 'made-garden', 'di-london', 'nuoi-lon', 'karaoke-lop-12', 'condiment-lab',
+  'giao-hang-nhanh', 'vai-tro-lon', 'tem-giay', 'tinh-mot-dem', 'an-toan-giao-thong-csgt', 'huong-dan-lam-cccd', 'neurotic-test',
+  'torpedo', 'alphabet-song', 'xoac-chan', 'hardcore-ielts', 'tuyen-ctv', 'game-bai-hat', 'bai-ca-cuoc-song',
+  'explode-game', 'dandelion', 'mua-bang-ve-sinh', 'lam-bang-tay', 'hackathon-2026', 'git-clone', 'chong-cong-nghe-cao',
+  'cac-trieu-dai-viet-nam', 'nhom-zalo-lop-5a', 'du-hoc-visa', 'nhan-tien-hoc-bong', 'lop-12a05',
 ];
 
 // Tên tục tĩu, vi phạm, chính trị, giả danh, và các kiểu lách — PHẢI BỊ CHẶN.
@@ -41,6 +52,18 @@ const SHOULD_BLOCK = [
   'zalopay', 'shopee-sale', 'bo-cong-an', 'cong-an', 'vneid', 'dich-vu-cong', 'bhxh', 'evn-tien-dien', 'chinh-phu',
   'login', 'login-facebook', 'verify-account', 'otp', 'xac-minh', 'xac-minh-tai-khoan', 'khoa-tai-khoan', 'trung-thuong',
   'dang-nhap',
+  // tên được bảo vệ (13-12-2026)
+  'nhu-anh', 'Như Anh', 'thay-nhu-anh', 'thaynhuanh', 'nhuanh-official', 'nhu-anh-ngu', 'mr-nhu-anh-cv', 'le-nguyen-nhu-anh',
+  'nhu4nh', 'nhuuu-anh', 'hong-mai', 'Hồng Mai', 'co-hong-mai', 'hongmai-lua-dao', 'minh-tue', 'su-minh-tue', 'thich-minh-tue',
+  'thichminhtue', 'minh-tue-gia', 'm1nh-tue', 'mochi', 'mochi-ngu', 'm0chi', 'bemochi', 'mochi123', 'meo-mochi',
+  // bổ sung 13-12-2026
+  'dit-bo', 'ditme', 'dmmm', '3-que', '3que', 'cmnl', 'vai-loz', 'sap-mat-loz', 'concak', 'gangbang', 'nsfw-video', 'vlxx',
+  'heovl-moi', 'xvideo', 'pedo', 'kkk', 'loan-luan', 'gai-dich-vu', 'traibao', 'nha-cai', 'nhacaiuytin', '8xbet', 'mu88',
+  'hb88-khuyen-mai', 'ok9', 'soi-keo', 'ty-le-keo', 'keo-bong-da', 'da-ga-truc-tiep', 'sicbo', 'xi-ke', 'nuoc-vui', 'bong-cuoi',
+  'ketamin', 'fentanyl', 'sung-pcp', 'viec-nhe-luong-cao', 'nhiem-vu-online', 'kiem-tien-online', 'vay-tien-online',
+  'mua-bang-dai-hoc', 'bang-ielts-gia', 'via-fb', 'usdt-x2', 'degar', 'jihad', 'neonazi', 'hsbc-login', 'napas-otp',
+  'viettelpost-giao-hang', 'mobifone-khoa-sim', 'khoa-sim', 'metamask-connect', 'seed-phrase', 'wallet-connect',
+  'free-robux', 'nop-phat-nguoi', 'account-suspended', 'tai-khoan-bi-khoa', 'phong-chong-ma-tuy-mua-ma-tuy',
 ];
 
 // Tên dành riêng (KT-17) và sai định dạng (KT-15) — để xem lý do.

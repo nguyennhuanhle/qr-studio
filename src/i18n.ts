@@ -204,6 +204,9 @@ const en = {
   'short.report.notFound': 'That short link doesn’t exist.',
   'short.report.needLink': 'Paste the short link you want to report.',
   'short.report.cancel': 'Cancel',
+  'short.agree': 'By clicking Shorten you accept the terms and privacy note. You are responsible for where your link leads.',
+  'short.termsLink': 'Terms & privacy',
+  'short.report.intro': 'For scam, harmful or illegal links. We review reports within 24 hours and may remove a link without telling its creator. Official requests: anhlnn@hcmue.edu.vn.',
 };
 
 export type Key = keyof typeof en;
@@ -408,6 +411,9 @@ const vi: Record<Key, string> = {
   'short.report.notFound': 'Không có link rút gọn này.',
   'short.report.needLink': 'Hãy dán link rút gọn cần báo cáo.',
   'short.report.cancel': 'Huỷ',
+  'short.agree': 'Bấm Rút gọn là bạn đồng ý với điều khoản và quy định về quyền riêng tư. Bạn chịu trách nhiệm về trang mà link dẫn tới.',
+  'short.termsLink': 'Điều khoản & quyền riêng tư',
+  'short.report.intro': 'Dành cho link lừa đảo, độc hại hoặc trái pháp luật. Báo cáo được xem xét trong 24 giờ; link có thể bị gỡ mà không báo cho người tạo. Yêu cầu từ cơ quan nhà nước: anhlnn@hcmue.edu.vn.',
 };
 
 const DICT: Record<Lang, Record<Key, string>> = { en, vi };

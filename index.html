@@ -212,6 +212,7 @@
           <p id="turnstile-msg" class="field-msg" aria-live="polite"></p>
           <button id="short-go" class="btn btn-primary btn-block" type="button" data-i18n="short.go">Shorten</button>
           <p id="short-error" class="field-msg is-error" aria-live="assertive"></p>
+          <p class="fine-print"><span data-i18n="short.agree"></span> <a href="terms.html" target="_blank" rel="noopener" data-i18n="short.termsLink">Terms &amp; privacy</a></p>
         </div>
 
         <div id="short-result" class="card result-card" hidden>
@@ -236,10 +237,12 @@
             <li data-i18n="short.info.4"></li>
           </ul>
           <button id="report-open" class="link-btn" type="button" data-i18n="short.report.open">Report a short link</button>
+          <a class="link-btn" href="terms.html" target="_blank" rel="noopener" data-i18n="short.termsLink">Terms &amp; privacy</a>
         </div>
 
         <div id="report-card" class="card" hidden>
           <div class="card-head"><h2 data-i18n="short.report.title">Report a short link</h2></div>
+          <p class="hint" data-i18n="short.report.intro"></p>
           <label class="field-label" for="report-link" data-i18n="short.report.link">Short link</label>
           <input id="report-link" class="text-input" type="text" autocomplete="off" spellcheck="false" maxlength="300" data-i18n-placeholder="short.report.linkPlaceholder" />
           <label class="field-label" for="report-reason" data-i18n="short.report.reason">Reason</label>

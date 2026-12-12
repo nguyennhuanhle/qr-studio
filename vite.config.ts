@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
     build: {
       rollupOptions: {
         // admin.html: trang quản trị link rút gọn (UC-36→40), không có link dẫn tới
-        input: { main: 'index.html', admin: 'admin.html' },
+        input: { main: 'index.html', admin: 'admin.html', terms: 'terms.html' },
       },
     },
     plugins: [

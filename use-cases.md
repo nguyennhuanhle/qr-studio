@@ -125,6 +125,7 @@
 ### Không thể
 - KT-15. Là người rút gọn, tôi KHÔNG THỂ dùng tên ngoài quy tắc: 4–40 ký tự, chỉ `a-z 0-9 -`, không bắt đầu/kết thúc bằng `-`, không có `--`. Chữ hoa tự đổi thành thường, có dấu tự bỏ dấu, dấu cách thành `-` (`Hội thảo` → `hoi-thao`) — để đọc qua điện thoại không nhầm, và tên ngắn không bị chiếm hết.
 - KT-16. Là người rút gọn, tôi KHÔNG THỂ dùng tên chứa từ tục tĩu, nội dung vi phạm pháp luật Việt Nam, cụm từ chính trị nhạy cảm, hoặc giả danh ngân hàng, ví điện tử, cơ quan nhà nước — tên nằm trên tên miền edtechcorner.com, chủ app chịu trách nhiệm. Danh sách từ chỉ nằm trên server, không gửi xuống trình duyệt.
+- KT-26. Là người rút gọn, tôi KHÔNG THỂ dùng tên chứa tên của các cá nhân được bảo vệ ("Như Anh", "Hồng Mai", "Minh Tuệ", "Mochi"), dù viết liền, có danh xưng (thầy, cô, sư, Thích, Mr…) hay thay chữ bằng số — để không ai mạo danh hoặc xúc phạm họ. Cái giá chấp nhận: vài cụm thường như "giong-nhu-anh", "banh-mochi" cũng bị chặn. Cụm tuyên truyền hợp pháp ("phong-chong-ma-tuy", "canh-bao-lua-dao") KHÔNG bị chặn vì từ bên trong (v1.5).
 - KT-17. Là người rút gọn, tôi KHÔNG THỂ dùng tên dành riêng của hệ thống và của edtechcorner (`admin`, `api`, `login`, `report`, `apps`, tên các app edtechcorner…) — để không bị giả làm trang chính thức.
 - KT-18. Là người rút gọn, tôi KHÔNG THỂ ghi đè hay chiếm lại một tên đã có, kể cả tên đã bị khoá — QR đã in với tên đó không được đổi sang trỏ chỗ khác.
 - KT-19. Là người rút gọn, tôi KHÔNG THỂ rút gọn link đích: không phải `http`/`https`; dài quá 2.000 ký tự; có user/mật khẩu trong link; trỏ vào địa chỉ IP, `localhost` hay mạng nội bộ; trỏ về chính `edtechcorner.com/short` hay sang dịch vụ rút gọn khác; bị Google Safe Browsing gắn cờ; bị bộ lọc DNS gia đình của Cloudflare chặn (đồi truỵ, mã độc); có tên miền chứa từ khoá cờ bạc/đồi truỵ hoặc nằm trong danh sách tên miền bị chặn.
@@ -151,7 +152,7 @@
 - UC-35. Là người mở link, tôi được chuyển thẳng tới đích một bước (302), không qua trang chờ hay quảng cáo.
 - KT-24. Là người mở link, tôi KHÔNG THỂ bị ghi lại IP, thiết bị hay số lượt mở — dịch vụ chỉ tra tên rồi chuyển hướng.
 - LO-28. Là người mở link, khi tên không tồn tại, thì tôi thấy trang 404 đơn giản mang tên edtechcorner, có link về trang chủ.
-- LO-29. Là người mở link, khi link đã bị khoá, thì tôi thấy trang 410 "Link này đã bị gỡ do vi phạm điều khoản", không hiện link đích.
+- LO-29. Là người mở link, khi link đã bị khoá, thì tôi thấy trang 410 "Link này đã bị gỡ do vi phạm điều khoản hoặc bị đánh giá không an toàn", có link tới điều khoản và địa chỉ liên hệ nếu cho là nhầm, không hiện link đích.
 
 ---
 
@@ -167,6 +168,7 @@
 ## Hệ thống (cron) *(v1.4)*
 
 - UC-41. Mỗi ngày hệ thống hỏi lại Safe Browsing cho các link đang hoạt động; link bị gắn cờ thì tự khoá và ghi vào danh sách báo cáo để quản trị xem.
+- UC-42. Là người rút gọn, tôi đọc được điều khoản sử dụng và quy định quyền riêng tư (trang `terms.html`, song ngữ): dịch vụ miễn phí không bảo đảm, người tạo chịu trách nhiệm trang đích, các nội dung bị cấm, quyền gỡ link không báo trước (kể cả theo yêu cầu cơ quan nhà nước), dữ liệu lưu và thời hạn, đầu mối liên hệ. Ngay dưới nút Rút gọn có dòng "Bấm Rút gọn là bạn đồng ý…"; form báo cáo ghi rõ xem xét trong 24 giờ (v1.5).
 
 ---
 
