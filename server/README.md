@@ -59,9 +59,11 @@ npm run verify:short   # bộ lọc với 237 tên mẫu + gọi thật mọi AP
 
    Thiếu `TURNSTILE_SECRET` thì mọi yêu cầu tạo link bị từ chối; thiếu `SAFE_BROWSING_KEY` thì trả 503. Không có chế độ "bỏ qua kiểm tra".
 
-6. **Netlify** (`edtechcorner_web/_redirects`), thêm dòng:
+6. **Netlify** (`edtechcorner_web/_redirects`), thêm các dòng (hai dòng đầu cho `edtechcorner.com/short` mở thẳng tab Rút gọn link):
    ```
-   /short/*   https://edtechcorner-short.vercel.app/go/:splat   200
+   /short    /specialtools/qrstudiopro/?tab=short  302
+   /short/   /specialtools/qrstudiopro/?tab=short  302
+   /short/*  https://edtechcorner-short.vercel.app/go/:splat  200
    ```
 7. **Trang**: `npm run build` ở thư mục gốc rồi thay toàn bộ `edtechcorner_web/specialtools/qrstudiopro/` bằng `dist/`
    (giờ có thêm `admin.html`).

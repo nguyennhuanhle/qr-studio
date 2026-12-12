@@ -471,6 +471,13 @@ function initTabs() {
     $(next === 'qr' ? 'tab-qr' : 'tab-short').focus();
   });
   window.addEventListener('hashchange', () => showTab(location.hash === '#short' ? 'short' : 'qr', false));
+  // edtechcorner.com/short chuyển hướng về đây kèm ?tab=short (Netlify _redirects): coi như #short, rồi dọn địa chỉ về .../#short.
+  const params = new URLSearchParams(location.search);
+  if (params.get('tab') === 'short') {
+    params.delete('tab');
+    const qs = params.toString();
+    history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}#short`);
+  }
   showTab(location.hash === '#short' ? 'short' : 'qr', false);
 }
 
