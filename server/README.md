@@ -80,6 +80,8 @@ Nếu bước cuối trả 200 kèm nội dung trang đích (Netlify tự đi th
 
 ## Ghi chú vận hành
 
+- Function chạy ở `sin1` (Singapore, đặt trong `vercel.json`) cho gần Upstash và người dùng Việt Nam.
+
 - **Giới hạn toàn hệ thống** là cầu dao chống spam, không phải mức dùng dự kiến. Mỗi lần tạo link tốn ~10 lệnh Redis và 1 lần gọi
   Safe Browsing. Ở mức 10.000 link/ngày: vượt hạn mức miễn phí của Upstash nếu ngày nào cũng chạm trần, và chạm quota
   Safe Browsing mặc định (~10.000 lần/ngày), khi đó link mới bị từ chối (LO-25) tới hôm sau.

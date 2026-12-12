@@ -2,7 +2,7 @@
 
 Đối chiếu code với `use-cases.md` v1.4, phần mới UC-28→41, KT-15→25, LO-19→29. Phần v1.0→v1.3 bên dưới giữ nguyên:
 `npm run verify` chạy lại sau khi thêm tab vẫn ra đúng mốc cũ (ZXing 91/91 @640, 90/91 @260, logo 72/72), các file vẽ QR không bị sửa.
-**Chưa deploy**: mọi bằng chứng dưới đây là chạy local (API giả lập `npm run dev:api`, kho bộ nhớ, Turnstile khoá thử, Safe Browsing giả).
+**Đã deploy 13-12-2026** (Vercel `edtechcorner-short`, vùng sin1 + Upstash Singapore; trang trên edtechcorner.com). Link thật đầu tiên tạo qua trang thật với Turnstile, Safe Browsing và Redis thật. Các bằng chứng còn lại bên dưới là chạy local (API giả lập, kho bộ nhớ).
 
 **Bằng chứng đã chạy:**
 - `npx tsx scripts/short-filter.ts`: 113 tên bình thường phải qua + 124 tên xấu/kiểu lách phải bị chặn → **0 ca khác kỳ vọng**; 10.000 tên ngẫu nhiên, ~5 tên trúng bộ lọc (server tự sinh lại).
@@ -20,7 +20,7 @@
 | UC-32 Tạo QR cho link này | DONE | |
 | UC-33 Báo cáo | PARTIAL | API DONE (script); form trên trang chưa gửi thử trong trình duyệt |
 | UC-34 Nút từ LO-04 | DONE | |
-| UC-35 Chuyển thẳng 302 | DONE (local) | Chưa kiểm qua proxy Netlify (chưa deploy) — xem `server/README.md` mục "Kiểm sau deploy" |
+| UC-35 Chuyển thẳng 302 | DONE | 13-12: `edtechcorner.com/short/w6mkskk` → Netlify chuyển nguyên `302` + `Cache-Control: max-age=300` về trình duyệt; tên viết hoa cũng chạy |
 | UC-36→40 Quản trị | DONE (API) | Script: đăng nhập, 100 link mới, tìm theo tên miền, khoá/mở, báo cáo, chặn tên miền. Trang: đã đăng nhập và xem danh sách; nút Khoá/Chặn tên miền (có hộp xác nhận) chưa bấm trong trình duyệt |
 | UC-41 Cron quét lại | DONE (giả lập) | Link bị gắn cờ sau khi tạo → tự khoá + có báo cáo "auto". Cron thật của Vercel chưa chạy |
 | KT-15 Quy tắc tên | ENFORCED | Trình duyệt + server |

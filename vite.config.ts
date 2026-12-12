@@ -3,6 +3,8 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
+    // Trang nằm ở thư mục con (edtechcorner.com/specialtools/qrstudiopro/): đường dẫn tài nguyên phải tương đối.
+    base: './',
     build: {
       rollupOptions: {
         // admin.html: trang quản trị link rút gọn (UC-36→40), không có link dẫn tới
