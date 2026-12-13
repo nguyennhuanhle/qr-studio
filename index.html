@@ -212,7 +212,7 @@
           <p id="turnstile-msg" class="field-msg" aria-live="polite"></p>
           <button id="short-go" class="btn btn-primary btn-block" type="button" data-i18n="short.go">Shorten</button>
           <p id="short-error" class="field-msg is-error" aria-live="assertive"></p>
-          <p class="fine-print"><span data-i18n="short.agree"></span> <a href="terms.html" target="_blank" rel="noopener" data-i18n="short.termsLink">Terms &amp; privacy</a></p>
+          <p class="fine-print"><span data-i18n="short.agree"></span> <a href="terms.html" class="js-terms" data-i18n="short.termsLink">Terms &amp; privacy</a></p>
         </div>
 
         <div id="short-result" class="card result-card" hidden>
@@ -236,12 +236,19 @@
             <li data-i18n="short.info.3"></li>
             <li data-i18n="short.info.4"></li>
           </ul>
-          <button id="report-open" class="link-btn" type="button" data-i18n="short.report.open">Report a short link</button>
-          <a class="link-btn" href="terms.html" target="_blank" rel="noopener" data-i18n="short.termsLink">Terms &amp; privacy</a>
+          <div class="link-row">
+            <button id="report-open" class="link-btn" type="button" data-i18n="short.report.open">Report a short link</button>
+            <a class="link-btn js-terms" href="terms.html" data-i18n="short.termsLink">Terms &amp; privacy</a>
+          </div>
         </div>
 
-        <div id="report-card" class="card" hidden>
-          <div class="card-head"><h2 data-i18n="short.report.title">Report a short link</h2></div>
+      </aside>
+    </main>
+
+    <!-- UC-33: báo cáo trong cửa sổ nổi; UC-42: điều khoản trong cửa sổ nổi (trang terms.html vẫn mở riêng được) -->
+    <dialog id="report-card" class="modal" aria-labelledby="report-title">
+      <div class="modal-box card">
+          <div class="card-head"><h2 id="report-title" data-i18n="short.report.title">Report a short link</h2><button class="modal-close" type="button" data-close data-i18n-aria="modal.close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button></div>
           <p class="hint" data-i18n="short.report.intro"></p>
           <label class="field-label" for="report-link" data-i18n="short.report.link">Short link</label>
           <input id="report-link" class="text-input" type="text" autocomplete="off" spellcheck="false" maxlength="300" data-i18n-placeholder="short.report.linkPlaceholder" />
@@ -261,9 +268,16 @@
             <button id="report-cancel" class="btn btn-ghost" type="button" data-i18n="short.report.cancel">Cancel</button>
           </div>
           <p id="report-msg" class="field-msg" aria-live="polite"></p>
-        </div>
-      </aside>
-    </main>
+      </div>
+    </dialog>
+
+    <dialog id="terms-modal" class="modal modal-wide" aria-labelledby="terms-modal-title">
+      <div class="modal-box card">
+        <div class="card-head"><h2 id="terms-modal-title" data-i18n="short.termsLink">Terms &amp; privacy</h2><button class="modal-close" type="button" data-close data-i18n-aria="modal.close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button></div>
+        <div id="terms-body" class="terms-card modal-scroll"></div>
+        <p class="modal-foot"><a href="terms.html" target="_blank" rel="noopener" data-i18n="short.terms.newTab">Open in a new tab</a></p>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <span data-i18n="footer.developedBy">Developed by</span>

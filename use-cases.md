@@ -119,7 +119,7 @@
 - UC-30. Là người rút gọn, tôi có thể tự đặt tên (vd `hoi-thao-2026`) và thấy ngay khi đang gõ là tên đó dùng được, sai quy tắc, bị chặn hay đã có người dùng.
 - UC-31. Là người rút gọn, tôi có thể sao chép link rút gọn bằng một nút.
 - UC-32. Là người rút gọn, tôi có thể bấm "Tạo QR cho link này" để sang tab QR Studio với link rút gọn đã điền sẵn.
-- UC-33. Là người rút gọn, tôi có thể báo cáo một link `edtechcorner.com/short/…` vi phạm, kèm lý do (lừa đảo, cờ bạc, đồi truỵ, chính trị, khác) và mô tả ngắn.
+- UC-33. Là người rút gọn, tôi có thể báo cáo một link `edtechcorner.com/short/…` vi phạm, kèm lý do (lừa đảo, cờ bạc, đồi truỵ, chính trị, khác) và mô tả ngắn. Form báo cáo mở trong cửa sổ nổi ngay trên trang (đóng bằng nút ×, Huỷ, phím Esc hoặc bấm ra ngoài; chữ đã nhập vẫn giữ khi mở lại).
 - UC-34. Là người tạo QR, khi link dài quá 1.000 ký tự (LO-04), tôi thấy nút "Rút gọn link này" dẫn sang tab Shorten URL với link đã điền sẵn.
 
 ### Không thể
@@ -168,7 +168,7 @@
 ## Hệ thống (cron) *(v1.4)*
 
 - UC-41. Mỗi ngày hệ thống hỏi lại Safe Browsing cho các link đang hoạt động; link bị gắn cờ thì tự khoá và ghi vào danh sách báo cáo để quản trị xem.
-- UC-42. Là người rút gọn, tôi đọc được điều khoản sử dụng và quy định quyền riêng tư (trang `terms.html`, song ngữ): dịch vụ miễn phí không bảo đảm, người tạo chịu trách nhiệm trang đích, các nội dung bị cấm, quyền gỡ link không báo trước (kể cả theo yêu cầu cơ quan nhà nước), dữ liệu lưu và thời hạn, đầu mối liên hệ. Ngay dưới nút Rút gọn có dòng "Bấm Rút gọn là bạn đồng ý…"; form báo cáo ghi rõ xem xét trong 24 giờ (v1.5).
+- UC-42. Là người rút gọn, tôi đọc được điều khoản sử dụng và quy định quyền riêng tư (trang `terms.html`, song ngữ): dịch vụ miễn phí không bảo đảm, người tạo chịu trách nhiệm trang đích, các nội dung bị cấm, quyền gỡ link không báo trước (kể cả theo yêu cầu cơ quan nhà nước), dữ liệu lưu và thời hạn, đầu mối liên hệ. Ngay dưới nút Rút gọn có dòng "Bấm Rút gọn là bạn đồng ý…"; form báo cáo ghi rõ xem xét trong 24 giờ (v1.5). Bấm link "Điều khoản & quyền riêng tư" trong app thì nội dung hiện trong cửa sổ nổi theo ngôn ngữ đang chọn (lấy từ chính `terms.html`, nên chỉ có một bản nội dung); Ctrl/Cmd-click hoặc "Mở trong tab mới" vẫn mở trang riêng.
 
 ---
 

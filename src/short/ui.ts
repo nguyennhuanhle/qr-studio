@@ -269,8 +269,7 @@ function again() {
 
 // ---------- báo cáo (UC-33) ----------
 function openReport() {
-  const card = $('report-card');
-  card.hidden = false;
+  openModal($<HTMLDialogElement>('report-card'));
   reportMsg = null;
   void reportWidget.mount(getLang());
   render();
@@ -325,6 +324,58 @@ function renderReport() {
   if (reportMsg?.kind === 'ok') msg.classList.add('is-ok');
 }
 
+// ---------- cửa sổ nổi (báo cáo, điều khoản) ----------
+function openModal(dlg: HTMLDialogElement) {
+  if (!dlg.open) dlg.showModal();
+}
+
+function initModal(dlg: HTMLDialogElement) {
+  for (const b of dlg.querySelectorAll('[data-close]')) b.addEventListener('click', () => dlg.close());
+  // Bấm ra vùng tối bên ngoài khung thì đóng (Esc đã có sẵn ở <dialog>).
+  // Chỉ tính khi cả lúc nhấn lẫn lúc thả chuột đều ở vùng tối, để kéo bôi đen chữ ra ngoài không làm mất form.
+  let downOnBackdrop = false;
+  dlg.addEventListener('pointerdown', (e) => (downOnBackdrop = e.target === dlg));
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg && downOnBackdrop) dlg.close();
+  });
+}
+
+// UC-42: nội dung lấy từ terms.html (một nguồn duy nhất), theo ngôn ngữ đang chọn.
+let termsDoc: Promise<Document> | null = null;
+let termsShown: string | null = null;
+
+async function renderTerms() {
+  const body = $('terms-body');
+  const lang = getLang();
+  if (termsShown === lang) return;
+  termsShown = lang;
+  body.textContent = t('short.terms.loading');
+  try {
+    termsDoc ??= fetch('terms.html').then(async (r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return new DOMParser().parseFromString(await r.text(), 'text/html');
+    });
+    const article = (await termsDoc).getElementById(lang) ?? (await termsDoc).getElementById('en');
+    if (!article || getLang() !== lang) return;
+    const nodes = [...article.children].filter((el) => el.tagName !== 'H1');
+    body.replaceChildren(...nodes.map((el) => document.importNode(el, true)));
+    body.setAttribute('lang', lang);
+    body.scrollTop = 0;
+  } catch {
+    termsDoc = null;
+    termsShown = null;
+    body.textContent = t('short.terms.failed');
+  }
+}
+
+function openTerms(e: MouseEvent) {
+  // Ctrl/Cmd/Shift/chuột giữa: để trình duyệt mở trang terms.html như link thường.
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  openModal($<HTMLDialogElement>('terms-modal'));
+  void renderTerms();
+}
+
 // ---------- chung ----------
 export function render() {
   renderTarget();
@@ -332,6 +383,7 @@ export function render() {
   renderSubmit();
   renderResult();
   renderReport();
+  if ($<HTMLDialogElement>('terms-modal').open) void renderTerms();
 }
 
 let mounted = false;
@@ -373,9 +425,10 @@ export function initShortTab(d: ShortDeps) {
   $('short-qr').addEventListener('click', () => result && deps.openQr(result.shortUrl));
   $('short-again').addEventListener('click', again);
   $('report-open').addEventListener('click', openReport);
-  $('report-cancel').addEventListener('click', () => {
-    $('report-card').hidden = true;
-  });
+  $('report-cancel').addEventListener('click', () => $<HTMLDialogElement>('report-card').close());
+  initModal($<HTMLDialogElement>('report-card'));
+  initModal($<HTMLDialogElement>('terms-modal'));
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.js-terms')) a.addEventListener('click', openTerms);
   $('report-send').addEventListener('click', () => void sendReport());
   render();
 }
