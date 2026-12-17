@@ -1,11 +1,11 @@
 # Dịch vụ rút gọn link `edtechcorner.com/short/<tên>`
 
-Backend cho tab **Shorten URL** của QR Studio Pro (use case v1.4: UC-28→41, KT-15→25, LO-19→29 trong `../use-cases.md`).
+Backend cho tab **Shorten URL** của QR Studio (use case v1.4: UC-28→41, KT-15→25, LO-19→29 trong `../use-cases.md`).
 Chạy trên Vercel (Node, không có thư viện ngoài), lưu dữ liệu ở Upstash Redis.
 
 ```
 Trình duyệt (edtechcorner.com/specialtools/qrstudiopro/)
-  ├─ tab QR Studio: không gọi mạng (KT-06, KT-23)
+  ├─ tab Tạo mã QR: không gọi mạng (KT-06, KT-23)
   └─ tab Shorten URL ── fetch ──► https://edtechcorner-short.vercel.app/api/short/{create,check,report,admin}
                                     (gọi thẳng, có CORS: Vercel thấy đúng IP người dùng để giới hạn số link)
 Người mở link ──► edtechcorner.com/short/<tên> ── Netlify proxy 200 ──► edtechcorner-short.vercel.app/go/<tên> ── 302 ──► link đích

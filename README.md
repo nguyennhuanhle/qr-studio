@@ -1,7 +1,7 @@
 # QR Studio
 
-Make QR codes for links and style them: pattern, colors, caption and frame. Export as PNG or SVG.
-The QR Studio tab runs entirely in your browser — no server, no tracking, and your link never leaves your device.
+Shorten links and turn them into QR codes, styled with your own pattern, colors, caption and frame. Export as PNG or SVG.
+The **Make QR code** tab runs entirely in your browser — no server, no tracking, and your link never leaves your device.
 
 A second tab, **Shorten URL**, makes short links like `edtechcorner.com/short/workshop-2026`. That tab, and only that tab,
 talks to a small server (see [server/README.md](server/README.md)), because a short link has to be stored somewhere to redirect.

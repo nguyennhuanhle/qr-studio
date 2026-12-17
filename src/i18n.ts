@@ -5,8 +5,8 @@ export const LANGS: readonly Lang[] = ['en', 'vi'];
 export const DEFAULT_LANG: Lang = 'en'; // UC-21
 
 const en = {
-  'app.title': 'QR Studio Pro: QR codes for links · EdTech Corner',
-  'brand.tagline': 'Make QR codes for links — custom patterns, colors, captions and frames',
+  'app.title': 'QR Studio: QR codes and short links · EdTech Corner',
+  'brand.tagline': 'Shorten links and turn them into QR codes — custom patterns, colors, captions and frames',
   'privacy': 'Runs entirely in your browser — your link never leaves your device',
   'lang.aria': 'Interface language',
   'controls.aria': 'Customize',
@@ -127,7 +127,7 @@ const en = {
 
   // ---------- tab Shorten URL (v1.4) ----------
   'tabs.aria': 'Tools',
-  'tab.qr': 'QR Studio',
+  'tab.qr': 'Make QR code',
   'tab.short': 'Shorten URL',
   'short.title': 'Shorten URL: short links on edtechcorner.com · EdTech Corner',
   'short.privacy': 'Short links are stored on edtechcorner.com so they can redirect — don’t shorten private links',
@@ -216,8 +216,8 @@ const en = {
 export type Key = keyof typeof en;
 
 const vi: Record<Key, string> = {
-  'app.title': 'QR Studio Pro: Tạo mã QR cho link · EdTech Corner',
-  'brand.tagline': 'Tạo mã QR cho link — tuỳ biến hoạ tiết, màu, chữ và khung',
+  'app.title': 'QR Studio: Tạo mã QR và rút gọn link · EdTech Corner',
+  'brand.tagline': 'Rút gọn link và tạo mã QR — tuỳ biến hoạ tiết, màu, chữ và khung',
   'privacy': 'Chạy hoàn toàn trên trình duyệt — link của bạn không rời khỏi máy',
   'lang.aria': 'Ngôn ngữ giao diện',
   'controls.aria': 'Tuỳ biến',
@@ -338,7 +338,7 @@ const vi: Record<Key, string> = {
 
   // ---------- tab Shorten URL (v1.4) ----------
   'tabs.aria': 'Công cụ',
-  'tab.qr': 'QR Studio',
+  'tab.qr': 'Tạo mã QR',
   'tab.short': 'Rút gọn link',
   'short.title': 'Rút gọn link: link ngắn trên edtechcorner.com · EdTech Corner',
   'short.privacy': 'Link ngắn được lưu trên edtechcorner.com để chuyển hướng — đừng rút gọn link riêng tư',
