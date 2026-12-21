@@ -15,11 +15,11 @@ export function clientIp(req: Request): string {
   return fwd ? fwd.split(',')[0].trim() : '';
 }
 
-/** Đọc JSON thân yêu cầu, tối đa 8 KB. Sai thì trả null. */
+/** Đọc JSON thân yêu cầu, tối đa 32 KB (link vào app edtechcorner dài tới 16.000 ký tự). Sai thì trả null. */
 export async function readJson(req: Request): Promise<Record<string, unknown> | null> {
   try {
     const text = await req.text();
-    if (text.length > 8192) return null;
+    if (text.length > 32768) return null;
     const v = JSON.parse(text) as unknown;
     return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
   } catch {

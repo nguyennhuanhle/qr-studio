@@ -73,6 +73,12 @@ const targets: Array<[string, string]> = [
   ['Safe Browsing gắn cờ', 'https://phishing-demo.example.org/login'],
   ['DNS gia đình chặn', 'https://adult-demo.example.net'],
   ['link tiếng Việt (được)', 'https://vi.wikipedia.org/wiki/Mã_QR'],
+  ['link app edtechcorner 15.000 ký tự (được)', 'https://edtechcorner.com/apps/text2tienganhthpt/#quiz=1.' + 'a'.repeat(15000)],
+  ['link play.edtechcorner.com 15.000 ký tự (được)', 'https://play.edtechcorner.com/#1.' + 'b'.repeat(15000)],
+  ['link app edtechcorner > 16000', 'https://edtechcorner.com/apps/text2tryhard/#quiz=1.' + 'c'.repeat(16000)],
+  ['trang edtechcorner ngoài /apps/ > 2000', 'https://edtechcorner.com/about.html#' + 'd'.repeat(2000)],
+  ['http://edtechcorner.com/apps/ > 2000', 'http://edtechcorner.com/apps/x/#' + 'e'.repeat(2000)],
+  ['giả mạo edtechcorner.com.evil.io > 2000', 'https://edtechcorner.com.evil.io/apps/#' + 'f'.repeat(2000)],
 ];
 let ipN = 10;
 for (const [label, url] of targets) await show(`KT-19 ${label}`, await create(url, '', `4.4.4.${ipN++}`));

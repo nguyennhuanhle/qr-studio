@@ -2,6 +2,19 @@
 // Phần cần mạng hay cần danh sách (Safe Browsing, DNS, tên miền bị chặn) nằm ở policy.ts, chỉ chạy trên server.
 
 export const TARGET_MAX = 2000;
+/**
+ * Link vào chính các app của edtechcorner (Text2TiengAnhTHPT, Text2TryHard, Text2Activities) mang cả bài
+ * trong phần #... nên dài vài nghìn ký tự. Chỉ những link này được dài tới OWN_APP_TARGET_MAX.
+ */
+export const OWN_APP_TARGET_MAX = 16000;
+
+/** Link tới một app trên edtechcorner.com (/apps/...) hoặc trang chơi play.edtechcorner.com. */
+export function isOwnAppUrl(url: URL): boolean {
+  const host = url.hostname.toLowerCase().replace(/\.$/, '');
+  if (url.protocol !== 'https:') return false;
+  if (host === 'play.edtechcorner.com') return true;
+  return (host === 'edtechcorner.com' || host === 'www.edtechcorner.com') && url.pathname.startsWith('/apps/');
+}
 
 export type TargetFormatError =
   | 'empty'
@@ -21,7 +34,7 @@ const SCHEME_RE = /^([a-z][a-z0-9+.-]*):/i;
 export function parseTarget(raw: string): TargetResult {
   const input = raw.trim();
   if (input === '') return { ok: false, error: 'empty' };
-  if (input.length > TARGET_MAX) return { ok: false, error: 'too-long' };
+  if (input.length > OWN_APP_TARGET_MAX) return { ok: false, error: 'too-long' };
   if (/\s/.test(input)) return { ok: false, error: 'invalid' };
 
   let candidate = input;
@@ -52,7 +65,7 @@ export function parseTarget(raw: string): TargetResult {
   if (!isPlausibleHost(host)) return { ok: false, error: 'invalid' };
 
   const href = url.href;
-  if (href.length > TARGET_MAX) return { ok: false, error: 'too-long' };
+  if (href.length > (isOwnAppUrl(url) ? OWN_APP_TARGET_MAX : TARGET_MAX)) return { ok: false, error: 'too-long' };
   return { ok: true, url: href, host, autoPrefixed };
 }
 

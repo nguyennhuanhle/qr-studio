@@ -12,6 +12,10 @@ export type SafetyVerdict = 'safe' | 'unsafe';
 export async function safeBrowsingLookup(apiKey: string, urls: string[]): Promise<Set<string>> {
   const flagged = new Set<string>();
   if (urls.length === 0) return flagged;
+  // Phần #... không bao giờ tới máy chủ đích và Safe Browsing cũng bỏ nó khi so khớp; bỏ trước khi gửi
+  // để link app dài (cả bài nằm sau #) không làm yêu cầu phình to. Kết quả vẫn trả về theo link gốc.
+  const bare = (u: string) => u.split('#')[0];
+  const sent = [...new Set(urls.map(bare))];
   const res = await fetchWithTimeout(`https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${encodeURIComponent(apiKey)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -21,13 +25,14 @@ export async function safeBrowsingLookup(apiKey: string, urls: string[]): Promis
         threatTypes: ['MALWARE', 'SOCIAL_ENGINEERING', 'UNWANTED_SOFTWARE', 'POTENTIALLY_HARMFUL_APPLICATION'],
         platformTypes: ['ANY_PLATFORM'],
         threatEntryTypes: ['URL'],
-        threatEntries: urls.map((url) => ({ url })),
+        threatEntries: sent.map((url) => ({ url })),
       },
     }),
   });
   if (!res.ok) throw new Error(`Safe Browsing ${res.status}`);
   const body = (await res.json()) as { matches?: Array<{ threat: { url: string } }> };
-  for (const m of body.matches ?? []) flagged.add(m.threat.url);
+  const hit = new Set((body.matches ?? []).map((m) => m.threat.url));
+  for (const u of urls) if (hit.has(bare(u))) flagged.add(u);
   return flagged;
 }
 

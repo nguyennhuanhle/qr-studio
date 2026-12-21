@@ -7,7 +7,7 @@ import { checkPolicy, hostChain } from './policy.js';
 import type { SafetyVerdict } from './remote.js';
 import { checkSlugFormat, isReservedSlug, normalizeSlug, randomSlug, SLUG_MAX } from './slug.js';
 import type { Store } from './store.js';
-import { parseTarget } from './target.js';
+import { OWN_APP_TARGET_MAX, parseTarget } from './target.js';
 
 export type Limits = { perHour: number; perDay: number; globalDay: number; checkPerMinute: number; reportPerDay: number };
 
@@ -141,7 +141,7 @@ export function makeHandlers(d: Deps) {
         return json(409, { error: 'taken', slug: custom.slug, suggestions: await suggestions(custom.slug) });
     }
 
-    const target = await judgeTarget(str(body.url, 4096));
+    const target = await judgeTarget(str(body.url, OWN_APP_TARGET_MAX + 1));
     if (!target.ok) return json(target.status, target.body);
 
     const record: LinkRecord = { url: target.url, host: target.host, createdAt: d.now(), ipHash, custom: custom !== null, status: 'active' };
